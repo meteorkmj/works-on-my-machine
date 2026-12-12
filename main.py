@@ -29,6 +29,8 @@ def main() -> None:
     """Write ENTRY to entry.txt and report its length against the cap."""
     if len(ENTRY) > LIMIT:
         raise ValueError(f"entry is {len(ENTRY)} chars, limit is {LIMIT}")
+    if "\n" in ENTRY:
+        raise ValueError("entry must be a single line")
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     path = os.path.join(OUTPUT_DIR, "entry.txt")
     with open(path, "w", encoding="utf-8") as fh:
